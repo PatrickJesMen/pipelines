@@ -3,8 +3,8 @@
    Substitua as constantes abaixo pelas credenciais encontradas em:
    Project Settings -> API no painel do seu projeto Supabase.
    ========================================================================== */
-const SUPABASE_URL = "https://SEU_PROJETO.supabase.co";
-const SUPABASE_ANON_KEY = "SUA_CHAVE_ANON_PUBLICA";
+const SUPABASE_URL = "https://zgvbigthlbmxpzecbecd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ThYfFtt9AHe_iOjC1aH9jQ_RMND9mrL";
 
 // Inicializa o cliente do Supabase globalmente
 const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
