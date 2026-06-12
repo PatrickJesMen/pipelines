@@ -1,0 +1,247 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE IDENTIDADE VISUAL
+   ========================================================================== */
+:root {
+    --cor-governo-primaria: #005a2f;    
+    --cor-governo-hover: #004423;       
+    
+    --cor-fundo-cartao: #ffffff;        
+    --cor-texto-principal: #0f172a;     
+    --cor-texto-mutado: #475569;        
+    --cor-texto-suporte: #94a3b8;      
+    --cor-borda-padrao: #e2e8f0;       
+    --cor-borda-foco: #005a2f;          
+    
+    --raio-borda: 8px;                  
+    /* Sombra mais refinada e difusa para destacar o cartão do novo fundo */
+    --sombra-profissional: 0 20px 40px -15px rgba(0, 90, 47, 0.1), 0 0 10px rgba(0, 0, 0, 0.03);
+}
+
+/* ==========================================================================
+   2. RESET DE NAVEGADOR
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   3. FUNDO COM TEXTURA TÉCNICA E PROFUNDIDADE (O Segredo do Design)
+   ========================================================================== */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--cor-texto-principal);
+    
+    /* Cor de base ligeiramente cinza */
+    background-color: #f1f5f9;
+    
+    /* Mágica do CSS: Cria o padrão de pontilhados (Grid) e as luzes de fundo (Mesh) */
+    background-image: 
+        /* Luz verde suave no canto superior esquerdo */
+        radial-gradient(at 0% 0%, rgba(0, 90, 47, 0.06) 0px, transparent 50%),
+        /* Luz verde suave no canto inferior direito */
+        radial-gradient(at 100% 100%, rgba(26, 143, 76, 0.04) 0px, transparent 50%),
+        /* Padrão de pontos (Dot Matrix) que dá o toque "sistema de engenharia" */
+        radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+        
+    /* O tamanho dos gradientes de luz e o espaçamento dos pontos (24px) */
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+    background-position: 0 0, 0 0, center center;
+}
+
+/* ==========================================================================
+   4. ESTRUTURA DO CARD CENTRAL
+   ========================================================================== */
+.autenticacao-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 10; /* Garante que fique sobre os efeitos do fundo */
+}
+
+.cartao-login {
+    background-color: var(--cor-fundo-cartao);
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid var(--cor-borda-padrao);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-profissional);
+    position: relative;
+    overflow: hidden;
+    padding: 45px 40px;
+}
+
+.barra-institucional {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: var(--cor-governo-primaria);
+}
+
+/* ==========================================================================
+   5. ELEMENTOS DO CABEÇALHO
+   ========================================================================== */
+.cabecalho-portal {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo-bandeira {
+    height: 45px;
+    width: auto;
+    margin-bottom: 18px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cabecalho-portal h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--cor-texto-principal);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.cabecalho-portal p {
+    font-size: 0.9rem;
+    color: var(--cor-texto-mutado);
+}
+
+/* ==========================================================================
+   6. CAMPOS DO FORMULÁRIO
+   ========================================================================== */
+.formulario-login {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.linha-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.grupo-campo label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cor-texto-principal);
+}
+
+.grupo-campo input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: var(--cor-texto-principal);
+    background-color: #f8fafc;
+    border: 1px solid var(--cor-borda-padrao);
+    border-radius: var(--raio-borda);
+    transition: all 0.2s ease;
+}
+
+.grupo-campo input:focus {
+    outline: none;
+    border-color: var(--cor-borda-foco);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 90, 47, 0.1);
+}
+
+.grupo-campo input::placeholder {
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   7. COMPONENTES INTERATIVOS
+   ========================================================================== */
+.opcoes-seguranca {
+    display: flex;
+    align-items: center;
+}
+
+.controle-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--cor-texto-mutado);
+    user-select: none;
+}
+
+.controle-checkbox input {
+    accent-color: var(--cor-governo-primaria);
+    width: 16px;
+    height: 16px;
+}
+
+.link-secundario {
+    font-size: 0.85rem;
+    color: var(--cor-governo-primaria);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.link-secundario:hover {
+    text-decoration: underline;
+    color: var(--cor-governo-hover);
+}
+
+.botao-acesso {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--cor-governo-primaria);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    margin-top: 8px;
+}
+
+.botao-acesso:hover {
+    background-color: var(--cor-governo-hover);
+}
+
+.botao-acesso:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   8. RODAPÉ INSTITUCIONAL
+   ========================================================================== */
+.rodape-portal {
+    margin-top: 35px;
+    border-top: 1px solid var(--cor-borda-padrao);
+    padding-top: 25px;
+    text-align: center;
+}
+
+.rodape-portal p {
+    font-size: 0.75rem;
+    color: var(--cor-texto-suporte);
+    line-height: 1.5;
+}
+
+.rodape-portal .suporte {
+    margin-top: 8px;
+    color: var(--cor-texto-mutado);
+    font-weight: 500;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Servidor | Prefeitura de Laguna</title>
+    <link rel="stylesheet" href="../styles/menu.css">
+</head>
+<body>
+
+    <main class="autenticacao-container">
+        <div class="cartao-login">
+            
+            <div class="barra-institucional"></div>
+
+            <header class="cabecalho-portal">
+                <img src="https://laguna.sc.gov.br/uploads/sites/142/2021/12/1680849.png" alt="Bandeira de Laguna" class="logo-bandeira">
+                <h1>Portal do Servidor</h1>
+                <p>Governo Municipal de Laguna - SC</p>
+            </header>
+
+            <form class="formulario-login" id="formulario-login" autocomplete="off">
+                
+                <div class="grupo-campo">
+                    <label for="email">E-mail Institucional</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="nome.sobrenome@laguna.sc.gov.br" 
+                        required
+                    >
+                </div>
+
+                <div class="grupo-campo">
+                    <div class="linha-label">
+                        <label for="senha">Senha</label>
+                        <a href="#" class="link-secundario">Esqueceu a senha?</a>
+                    </div>
+                    <input 
+                        type="password" 
+                        id="senha" 
+                        name="senha" 
+                        placeholder="Digite sua senha de acesso" 
+                        required
+                    >
+                </div>
+
+                <div class="opcoes-seguranca">
+                    <label class="controle-checkbox">
+                        <input type="checkbox" name="manter_conectado">
+                        <span>Manter-me conectado neste computador</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="botao-acesso">
+                    Entrar no Sistema
+                </button>
+            </form>
+
+            <footer class="rodape-portal">
+                <p>Ambiente seguro e monitorado. Sistema restrito a funcionários autorizados.</p>
+                <p class="suporte">Precisa de ajuda? Contate o setor de TI Interno.</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../scripts/menu.js"></script>
+</body>
+</html>
